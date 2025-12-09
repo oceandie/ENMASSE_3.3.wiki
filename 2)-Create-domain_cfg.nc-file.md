@@ -15,4 +15,4 @@ ln -s /data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/tools
 
 c) Modify the `namelist_cfg` as detailed in Sec.4.4 of `"WED025_Demonstrator_Instructions.pdf"`.
 
-d) Run the tool using [run_job.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_job.sh).
+d) Run the tool using [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
