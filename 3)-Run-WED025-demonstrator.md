@@ -15,7 +15,9 @@ ln -s /data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/cfgs/
 ln -s /data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/cfgs/WED025_demonstrator/EXP00/namelist_ref .
 ```
 
-b) Running nemo copying in the working directory [run_nemo.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_nemo.sh] and using
+b) Using the [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for detaching mode with xios3 (removing the old one).
+
+c) Running nemo copying in the working directory [run_nemo.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_nemo.sh] and using
 ```
 qsub run_nemo.sh
 ```
