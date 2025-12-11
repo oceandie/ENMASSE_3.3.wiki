@@ -56,7 +56,7 @@ c) Modify the `namelist_cfg` as detailed in Sec.4.4 of `"WED025_Demonstrator_Ins
 
 d) Run the tool using [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
 
-## 3) Run WED025 demonstrator
+## 3) RUN WED025 DEMONSTRATOR
 
 a) Create working directory and link all the needed files
 ```
