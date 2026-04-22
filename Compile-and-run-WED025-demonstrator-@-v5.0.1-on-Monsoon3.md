@@ -25,7 +25,7 @@ cd tools
 
 a) Creating working dir:
 ```
-mkdir /data/users/diego.bruciaferri.mon/DOMAINcfg_exp/WED025_v5.0.1/isf
+mkdir -p /data/users/diego.bruciaferri.mon/DOMAINcfg_exp/WED025_v5.0.1/isf
 cd /data/users/diego.bruciaferri.mon/DOMAINcfg_exp/WED025_v5.0.1/isf
 ```
 
