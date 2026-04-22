@@ -6,14 +6,12 @@ git clone --branch 5.0.1 https://forge.nemo-ocean.eu/nemo/nemo.git WED025_xios3
 cd WED025_xios3
 ```
 
-b) Add the [arch-EX_METO.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO.fcm) arch file for the new supercomputer to `/data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/arch/UKMO`.
+b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `/data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/arch/UKMO`.
 
 c) Compile NEMO
 ```
 source /data/users/diego.bruciaferri.mon/NEMO/ukmo_utils/load_hpc_modules_xios3.sh
-./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3 -j 8 --add_key key_xios3
-./makenemo -m EX_METO -r WED025 -n WED025_dem_mlf -j 8 --add_key key_xios3 --del_key key_RK3
-./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3_vco_3d -j 8 --del_key key_vco_1d3d --add_key 'key_xios3 key_vco_3d' 
+./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3 -j 8 --add_key 'key_xios3 key_nosignedzero' 
 ```
 
 d) Compile DOMAINcfg tool
@@ -56,10 +54,10 @@ ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_for
 ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_forcings/*JRA* .
 ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_forcings/WED025_* .
 ln -s /data/users/diego.bruciaferri.mon/DOMAINcfg_exp/WED025_v5.0.1/isf/domain_cfg_WED025_v5.0.1.nc domain_cfg.nc 
-ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem/EXP00/*.xml .
-ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem/EXP00/nemo .
-ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem/EXP00/namelist_ice_* .
-ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem/EXP00/namelist_ref .
+ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem_rk3 /EXP00/*.xml .
+ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem_rk3/EXP00/nemo .
+ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem_rk3/EXP00/namelist_ice_* .
+ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/cfgs/WED025_dem_rk3/EXP00/namelist_ref .
 ```
 
 b) Using the [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for using xios3 in detached mode (removing the old one).
