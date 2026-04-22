@@ -45,7 +45,7 @@ d) Run the tool using [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/bl
 
 a) Create working directory and link all the needed files
 ```
-mkdir /data/users/diego.bruciaferri.mon/WED025/NEMO5.0.1/WED025_run
+mkdir -p /data/users/diego.bruciaferri.mon/WED025/NEMO5.0.1/WED025_run
 cd /data/users/diego.bruciaferri.mon/WED025/NEMO5.0.1/WED025_run
 ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
