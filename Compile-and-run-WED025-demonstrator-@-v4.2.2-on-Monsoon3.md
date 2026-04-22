@@ -7,7 +7,7 @@ git clone --branch 4.2.2 https://forge.nemo-ocean.eu/nemo/nemo.git 4.2.2_for_WED
 cd 4.2.2_for_WED025_xios3
 ```
 
-b) Add the [arch-EX_METO.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO.fcm) arch file for the new supercomputer to `/data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/arch/UKMO`.
+b) Add the [arch-EX_METO_4.2.2.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_4.2.2.fcm) arch file for the new supercomputer to `/data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/arch/UKMO`.
 
 c) Include the following modifications for using `xios3`:
 
