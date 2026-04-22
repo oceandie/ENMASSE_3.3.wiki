@@ -13,6 +13,7 @@ c) Compile NEMO
 source /data/users/diego.bruciaferri.mon/NEMO/ukmo_utils/load_hpc_modules_xios3.sh
 ./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3 -j 8 --add_key key_xios3
 ./makenemo -m EX_METO -r WED025 -n WED025_dem_mlf -j 8 --add_key key_xios3 --del_key key_RK3
+./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3_vco_3d -j 8 --add_key key_xios3 --del_key key_vco_1d3d --add_key key_vco_3d
 ```
 
 d) Compile DOMAINcfg tool
