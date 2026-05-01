@@ -41,23 +41,7 @@ c) Modify the `namelist_cfg` as detailed in https://github.com/bguelk/WED025_Dem
 
 d) Run the tool using [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
 
-## 3) CREATE ANCILLARY FILES FOR AGRIF ZOOM
-
-### a) Remapping weights for JRA
-
-```
-cd /data/users/diego.bruciaferri.mon/WED025/rmp_wgt/jra/
-python create_weights.py
-'''
-
-### b) Runoff from rivers and icebergs
-
-```
-cd /data/users/diego.bruciaferri.mon/WED025/rmp_wgt/ancil/
-python create_agrif_runoff_file.py
-python create_agrif_icb_file.py
-``` 
-## 4) RUN WED025 DEMONSTRATOR
+## 3) RUN WED025 DEMONSTRATOR
 
 a) Create working directory and link all the needed files
 
