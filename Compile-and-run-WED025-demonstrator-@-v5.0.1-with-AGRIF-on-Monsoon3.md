@@ -45,8 +45,10 @@ b) Linking needed files:
 ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
 ln -s /data/users/diego.bruciaferri.mon/WED025/NEMO4.2.2/WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
 ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
-cp    /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3_agrif/tools/DOMAINcfg/namelist_cfg namelist_cfg
+cp    /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3_agrif/tools/DOMAINcfg/namelist_cfg .
 ln -s /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3_agrif/tools/DOMAINcfg/namelist_ref .
+cp    /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg-tmask_as_WED025
+cp    /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
 ```
 c) Modify the `namelist_cfg` as follows:
 
@@ -73,4 +75,50 @@ c) Modify the `namelist_cfg` as follows:
      ln_vorlat   = .false.                                      
 ```
 
-d) Run the tool using [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
+d) Modify `AGRIF_FixedGrids.in` as follows:
+
+```
+1
+70 130 140 220 1 1 1
+0
+```
+
+e) Run `python make_namelist.py` to get the dimensions of the zoom.
+
+f) Modify `1_namelist_cfg-tmask_as_WED025` as follows:
+
+```
+     nn_bathy    =    3
+...
+     cn_fcoord   =  ''                               
+     cn_topo     =  ''                                
+     cn_bath     =  ''                              
+     cn_lon      =  ''                               
+     cn_lat      =  '' 
+...
+     ln_dept_mid = .true.                                                                                                                                                      
+     cp_cfg      =     "WED"                              
+     jp_cfg      =     025                            
+     jpidta      =      68                                                                              
+     jpjdta      =      88                                                                              
+     jpkdta      =      75                                           
+     Ni0glo      =      68                                                                               
+     Nj0glo      =      88                                                                               
+     jpkglo      =      75                                                                                                                                                            
+     jperio      =       0            
+     ln_use_jattr = .false.     
+     ln_domclo = .false. 
+...
+&namagrif             
+     ln_remove_closedseas = .false.                          
+\
+```
+
+g) Then
+
+```
+rm 1_namelist_cfg 
+ln -s 1_namelist_cfg-tmask_as_WED025 1_namelist_cfg
+```
+
+h) Run the tool using [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
