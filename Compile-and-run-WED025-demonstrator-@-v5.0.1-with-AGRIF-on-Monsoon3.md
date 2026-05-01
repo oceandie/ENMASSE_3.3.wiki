@@ -22,3 +22,12 @@ Then, compile NEMO as
 source /data/users/diego.bruciaferri.mon/NEMO/ukmo_utils/load_hpc_modules_xios3.sh
 ./makenemo -m EX_METO -r WED025 -n WED025_agrif_mlf -j 8 --del_key 'key_RK3 key_isf' --add_key 'key_xios3 key_nosignedzero key_agrif'
 ```
+
+d) Compile DOMAINcfg tool
+
+First add `key_agrif` to `tools/DOMAINcfg/cpp_DOMAINcfg.fcm`. Then
+
+```
+cd tools 
+./maketools -n DOMAINcfg -m EX_METO
+```
