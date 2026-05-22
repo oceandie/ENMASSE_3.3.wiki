@@ -15,7 +15,7 @@ c) Include the following modifications for using `xios3`:
 
 > *) [Redirect XIOS stdout/stderr to separate files to avoid warning spam in job.err](https://forge.nemo-ocean.eu/devs/ukmo/gosi/gosi/-/commit/b65edaa0c61b8bd749c863fca6f3f6d31087a05e)
 
-> *) Add `key_xios3` to `/data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/cfgs/WED025/cpp_WED025.fcm`:
+> *) NOT necessary if you use the `add_key` tool!! Add `key_xios3` to `/data/users/diego.bruciaferri.mon/NEMO/v4.2.2/4.2.2_for_WED025_xios3/cfgs/WED025/cpp_WED025.fcm`:
 
 ```
  bld::tool::fppkeys key_xios key_xios3 key_si3 key_qco key_isf
@@ -25,7 +25,8 @@ d) Compile NEMO
 
 ```
 source /data/users/diego.bruciaferri.mon/NEMO/ukmo_utils/load_hpc_modules_xios3.sh
-./makenemo -m EX_METO -r WED025 -n 'WED025_demonstrator' -j 8
+./makenemo -m EX_METO -r WED025 -n WED025_xios3_isf -j 8 add_key 'key_xios3'
+#./makenemo -m EX_METO -r WED025 -n 'WED025_demonstrator' -j 8
 ```
 
 e) Compile DOMAINcfg tool
