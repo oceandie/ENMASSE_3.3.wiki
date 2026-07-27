@@ -1,12 +1,12 @@
 ## 1) COMPILING NEMO and DOMAINcfg tool
-a) Clone NEMO-5.0.1 branch:
+a) Clone `branch_5.0`:
 ``` 
-cd /data/users/diego.bruciaferri.mon/NEMO/v5.0.1/
-git clone --branch 5.0.1 https://forge.nemo-ocean.eu/nemo/nemo.git WED025_xios3
-cd WED025_xios3
+cd /data/users/diego.bruciaferri/NEMO/branch_5.0/
+git clone https://forge.nemo-ocean.eu/nemo/nemo.git wed025_cntrl
+cd wed025_cntrl
 ```
 
-b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `/data/users/diego.bruciaferri.mon/NEMO/v5.0.1/WED025_xios3/arch/UKMO`.
+b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
 
 c) Compile NEMO
 ```
