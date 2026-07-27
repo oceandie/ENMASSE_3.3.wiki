@@ -4,6 +4,7 @@ a) Clone `branch_5.0`:
 cd /data/users/diego.bruciaferri/NEMO/branch_5.0/
 git clone https://forge.nemo-ocean.eu/nemo/nemo.git wed025_cntrl
 cd wed025_cntrl
+git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # this is the commit from where my dev branch branched off 
 ```
 
 b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
