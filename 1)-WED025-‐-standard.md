@@ -9,9 +9,9 @@ git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # this is the commit from 
 
 b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
 
-c) Compile NEMO
+c) Compile NEMO (after copying everything on exa)
 ```
-source /data/users/diego.bruciaferri.mon/NEMO/ukmo_utils/load_hpc_modules_xios3.sh
+source ~/NEMO/load_hpc_modules_xios3.sh
 ./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3 -j 8 --add_key 'key_xios3 key_nosignedzero' 
 ```
 
