@@ -95,4 +95,61 @@ ln -s ~/NEMO/main/795_domcfg_no_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
 qsub run_domcfg.sh
 ```
 
+#### b) AGRIF_3
+```
+mkdir agrif_3
+cd agrif_3
+ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
+ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
+cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
+ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_ref .
+ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
+cp     namelist_ref 1_namelist_ref
+cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
+cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
+```
+We then modify the following variables 
 
+##### `namelist_cfg`:
+```
+&namdom
+cn_bath = 'Bathymetry'
+
+&namcfg
+ln_dept_mid = .true.
+
+&namzgr
+ln_isfcav = .false.
+```
+
+##### `1_namelist_cfg`:
+```
+&namdom
+nn_bathy    =    3
+ln_lin_int  = .false.
+
+&namcfg
+ln_dept_mid = .true.
+cp_cfg      = "WED" 
+jp_cfg      = 12   
+jpidta      = 188
+jpjdta      = 248
+jpkdta      = 75   
+Ni0glo      = 188
+Nj0glo      = 248
+jpkglo      = 75
+jperio      = 0   
+ln_use_jattr = .false.  
+ln_domclo = .false.     
+
+&namagrif
+ln_remove_closedseas = .false.
+
+```
+
+##### `AGRIF_FixedGrids.in`
+```
+1
+70 130 140 220 3 3 3
+0
+```
