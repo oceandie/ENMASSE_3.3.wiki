@@ -76,8 +76,8 @@ rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line
 | -------------| --- | ----- | --------------------- | ------ |
 | ISF (CNTRL)  |  Y  |  N    | n.a.                  |  [x]   |
 | AGRIF_3      |  N  |  Y    | `nn_bathy = 3`        |  [x]   |
-| AGRIF_2      |  N  |  Y    | `nn_bathy = 2`        |  [ ]   |
 | ISF_AGRIF_3  |  Y  |  Y    | `nn_bathy = 3`        |  [x]   |
+| AGRIF_2      |  N  |  Y    | `nn_bathy = 2`        |  [ ]   |
 | ISF_AGRIF_2  |  Y  |  Y    | `nn_bathy = 2`        |  [ ]   |
 
 To launch the exp, I use [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
@@ -145,6 +145,61 @@ ln_domclo = .false.
 &namagrif
 ln_remove_closedseas = .false.
 
+```
+
+##### `AGRIF_FixedGrids.in`
+```
+1
+70 130 140 220 3 3 3
+0
+```
+
+#### c) ISF_AGRIF_3
+```
+mkdir isf_agrif_3
+cd isf_agrif_3
+ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
+ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
+cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
+ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_ref .
+ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
+cp     namelist_ref 1_namelist_ref
+cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
+cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
+```
+We then modify the following variables 
+
+##### `namelist_cfg`:
+```
+&namcfg
+ln_dept_mid = .true.
+```
+
+##### `1_namelist_cfg`:
+```
+&namdom
+nn_bathy    =    3
+ln_lin_int  = .false.
+
+&namcfg
+ln_dept_mid = .true.
+cp_cfg      = "WED" 
+jp_cfg      = 12   
+jpidta      = 188
+jpjdta      = 248
+jpkdta      = 75   
+Ni0glo      = 188
+Nj0glo      = 248
+jpkglo      = 75
+jperio      = 0   
+ln_use_jattr = .false.  
+ln_domclo = .false.     
+
+&namzgr
+ln_isfcav   = .true.
+
+&namagrif
+ln_remove_closedseas = .false.
 ```
 
 ##### `AGRIF_FixedGrids.in`
