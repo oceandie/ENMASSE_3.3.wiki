@@ -1,4 +1,4 @@
-## COMPILING the DOMAINcfg tool
+## COMPILATION
 ### 1) Clone the development branch:
 ``` 
 cd /data/users/diego.bruciaferri/NEMO/main/
@@ -35,7 +35,7 @@ cd ~/NEMO/main/795_domcfg_agrif/tools
 ./maketools -n DOMAINcfg -m EX_METO
 ```
 
-## CREATING domain_cfg.nc FILES
+## DOMCFG TESTS
 
 ### 1) Working dir:
 a) `mkdir -p $DATADIR/DOMAINcfg_exp/WED025_v5/{isf_noagrif,noisf_agrif,isf_agrif}`
@@ -70,7 +70,7 @@ rn_isfdep_min = 20. ! minimum isf draft tickness (if lower, isf draft set to thi
 rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line  
 ```
 
-### 2) Experiments
+### 2) List of experiments
 
 | EXP NAME     | ISF | AGRIF | Child bathy/isf_draft | Tested |
 | -------------| --- | ----- | --------------------- | ------ |
