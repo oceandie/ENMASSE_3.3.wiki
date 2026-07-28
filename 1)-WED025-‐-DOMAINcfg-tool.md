@@ -45,6 +45,31 @@ b) Download the `WED025_demonstrator_forcings.tar.zip` data from https://zenodo.
 unzip -p WED025_demonstrator_forcings.tar.zip | tar -xf -
 ```
 
+c) Modify `namelist_cfg_dom` to adapt
+
+ *) Dimensions and name of the configuration:
+```
+!-----------------------------------------------------------------------  
+&namcfg ! parameters of the configuration  
+!-----------------------------------------------------------------------  
+cp_cfg = "WED" ! name of the configuration  
+jpidta = 322 ! 1st lateral dimension ( >= jpi )  
+jpjdta = 328 ! 2nd " " ( >= jpj )  
+jpkdta = 75 ! number of levels ( >= jpk )  
+Ni0glo = 322 ! 1st dimension of global domain --> i =jpidta  
+Nj0glo = 328 ! 2nd - - --> j =jpjdta  
+jpkglo = 75  
+```
+ *) Minimum thickness of the ice shelf draft and water column thickness
+
+```
+!-----------------------------------------------------------------------  
+&namzgr_isf ! isf cavity geometry definition (default: OFF)  
+!-----------------------------------------------------------------------  
+rn_isfdep_min = 20. ! minimum isf draft tickness (if lower, isf draft set to this value)  
+rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line  
+```
+
 ### 2) Experiments
 
 | EXP NAME     | ISF | AGRIF | Child bathy/isf_draft | Tested |
