@@ -45,7 +45,7 @@ b) Download the `WED025_demonstrator_forcings.tar.zip` data from https://zenodo.
 unzip -p WED025_demonstrator_forcings.tar.zip | tar -xf -
 ```
 
-c) Modify `namelist_cfg_dom` to adapt
+c) Modify `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg_dom` to adapt
 
  *) Dimensions and name of the configuration:
 ```
