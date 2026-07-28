@@ -38,6 +38,16 @@ First, we create the working dir:
 mkdir -p $DATADIR/WED025_exp/cntrl/{isf,agrif_3,agrif_2}
 ```
 
+NB: In all the experiments:
+
+*) We copy in the work directory [bind_list.py](https://github.com/oceandie/ENMASSE_3.3/blob/main/bind_list.py);
+
+*) We use [run_nemo.py](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_nemo.py) to generate `run_nemo.sh` that then is used as
+
+```
+qsub run_nemo.sh
+```
+
 ### ISF 
 ```
 cd $DATADIR/WED025_exp/cntrl/isf
@@ -55,9 +65,53 @@ ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ice_* .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ref .
 ```
 
-b) Using the [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for using xios3 in detached mode (removing the old one).
+Check in the `namelist_cfg` the following lines (especially `time interp.` flags):
+```
+!-----------------------------------------------------------------------  
+&namsbc_rnf    !   runoffs                                              (ln_rnf =T)  
+!-----------------------------------------------------------------------  
+   ln_rnf_icb   = .true.   !  read iceberg flux  
+   cn_dir      = './'      !  root directory for the runoff data location  
+   !___________!_________________________!___________________!___________!_____________!________!___________!__________________!__________!_______________!  
+   !           !  file name              ! frequency (hours) ! variable  ! time interp.!  clim  ! 'yearly'/ ! weights filename ! rotation ! land/sea mask !  
+   !           !                         !  (if <0  months)  !   name    !   (logical) !  (T/F) ! 'monthly' !                  ! pairing  !    filename   !  
+   sn_rnf      = 'WED025_runoff'         ,  -1               , 'runoff'  ,   .true.    , .true., 'yearly'  , ''               , ''       , ''  
+   sn_i_rnf    = 'WED025_icb'            ,  -1               , 'icb_melt',   .true.    ,.false., 'yearly'  , ''               , ''       , ''  
+/
+```
 
-c) Running nemo copying in the working directory [run_nemo.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_nemo.sh) and using
+We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
+
+### AGRIF_3
+
 ```
-qsub run_nemo.sh
+cd $DATADIR/WED025_exp/cntrl/agrif_3
+
+# PARENT
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/isfmlt_par.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/domain_cfg.nc .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/*.xml .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/nemo .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ice_* .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ref .
+
+# CHILD
+ln -s $DATADIR//WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll.nc
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_*.nc .
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/AGRIF_FixedGrids_1.in AGRIF_FixedGrids.in
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_icb_y* .
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_runoff.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/1_domain_cfg.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg 1_namelist_cfg
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_cfg 1_namelist_ice_cfg
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_ref 1_namelist_ice_ref
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ref 1_namelist_ref
 ```
+
+We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
