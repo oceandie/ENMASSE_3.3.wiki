@@ -38,7 +38,7 @@ cd ~/NEMO/main/795_domcfg_agrif/tools
 ## DOMCFG TESTS
 
 ### 1) Working dir:
-a) `mkdir -p $DATADIR/DOMAINcfg_exp/WED025_v5/{isf_noagrif,noisf_agrif,isf_agrif}`
+a) `mkdir -p $DATADIR/DOMAINcfg_exp/WED025_v5; cd $DATADIR/DOMAINcfg_exp/WED025_v5`
 
 b) Download the `WED025_demonstrator_forcings.tar.zip` data from https://zenodo.org/records/6817000 into `$DATADIR/DOMAINcfg_exp/WED025_v5/`. Then
 ```
