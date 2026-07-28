@@ -11,7 +11,7 @@ b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob
 
 c) Compile NEMO (after copying everything on exa)
 ```
-source ~/NEMO/load_hpc_modules_xios3.sh
+source ~/NEMO/load_hpc_modules_xios3.sh # note, I use XIOS3@rev2734
 ./makenemo -m EX_METO -r WED025 -n WED025_dem_rk3 -j 8 --add_key 'key_xios3 key_nosignedzero' 
 ```
 
