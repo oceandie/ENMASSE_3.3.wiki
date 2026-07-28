@@ -75,10 +75,10 @@ rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line
 | EXP NAME     | ISF | AGRIF | Child bathy/isf_draft | Tested |
 | -------------| --- | ----- | --------------------- | ------ |
 | ISF (CNTRL)  |  Y  |  N    | n.a.                  |  [x]   |
-| AGRIF_3      |  N  |  Y    | `ntopo = 3`           |  [x]   |
-| AGRIF_2      |  N  |  Y    | `ntopo = 2`           |  [ ]   |
-| ISF_AGRIF_3  |  Y  |  Y    | `ntopo = 3`           |  [x]   |
-| ISF_AGRIF_2  |  Y  |  Y    | `ntopo = 2`           |  [ ]   |
+| AGRIF_3      |  N  |  Y    | `nn_bathy = 3`        |  [x]   |
+| AGRIF_2      |  N  |  Y    | `nn_bathy = 2`        |  [ ]   |
+| ISF_AGRIF_3  |  Y  |  Y    | `nn_bathy = 3`        |  [x]   |
+| ISF_AGRIF_2  |  Y  |  Y    | `nn_bathy = 2`        |  [ ]   |
 
 To launch the exp, I use [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
 
