@@ -13,7 +13,7 @@ cd wed025_cntrl
 git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # this is the commit from where my dev branch branched off 
 ```
 
-1.2) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
+1.2) Add the [arch-EX_METO_Gnu.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_Gnu.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
 
 1.3) Compile NEMO (after copying everything on exa)
 
@@ -25,9 +25,8 @@ WED025 OCE ICE NST
 
 Then
 ```
-source ~/NEMO/load_hpc_modules_xios3.sh # note, I use XIOS3@rev2734
-./makenemo -m EX_METO -r WED025 -n WED025_isf -j 8 --add_key 'key_xios3 key_nosignedzero'
-./makenemo -m EX_METO -r WED025 -n WED025_agrif -j 8 --del_key 'key_isf' --add_key 'key_xios3 key_nosignedzero key_agrif'
+source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf -j 8 --add_key 'key_xios3 key_nosignedzero'
 ```
 
 ## 2) EXPERIMENTS
@@ -132,8 +131,9 @@ ln_hpg_sco  = .true.
 
 ```
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll.nc
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_*.nc .
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll_WED025.nc
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_bicub.nc 1_weights_bicubic_JRA.nc
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_bilin.nc 1_weights_bilin_JRA.nc
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/AGRIF_FixedGrids_1.in AGRIF_FixedGrids.in
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_icb_y* .
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_runoff.nc .
@@ -161,6 +161,11 @@ ln_isfcav_mlt   = .false.
 ln_isfpar_mlt   = .false.
 ln_hpg_isf      = .false.
 ln_hpg_sco      = .true.
+
+ln_tide         = .false.
+ln_bdy          = .false.
+
+ln_timing       = .false. 
 ```
 
 We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
