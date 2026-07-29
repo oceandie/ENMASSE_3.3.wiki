@@ -95,24 +95,37 @@ We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) 
 
 ### 2.4) EXP AGRIF_3
 
+2.4.1) Working dir and NEMO executable:
+
 ```
 cd $DATADIR/WED025_exp/cntrl/agrif_3
 
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/nemo .
+```
 
-# PARENT
+2.4.2) PARENT ancillary files: 
+```
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/isfmlt_par.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg .
+cp    $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/domain_cfg.nc .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/*.xml .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_* .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ref .
+```
 
-# CHILD
+Modifications:
+
+*) Switch off open ISF physics and numerics in parent:
+```
+```
+
+2.4.2) CHILD ancillary files:
+
+```
 ln -s $DATADIR//WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll.nc
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_*.nc .
