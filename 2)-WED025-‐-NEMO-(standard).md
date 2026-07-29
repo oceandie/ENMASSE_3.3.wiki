@@ -4,8 +4,8 @@ Here we test the standard NEMO-AGRIF code in three configurations of the WED025 
 2) A 1/4 deg configuration with closed ISF and one 1/12 deg AGRIF zoom with 1/4 deg bathymetry (inherited from the parent);
 3) A 1/4 deg configuration with closed ISF and one 1/12 deg AGRIF zoom with 1/12 deg bathymetry;
 
-## COMPILATION
-a) Clone `branch_5.0`:
+## 1) COMPILATION
+1.1) Clone `branch_5.0`:
 ``` 
 cd /data/users/diego.bruciaferri/NEMO/branch_5.0/
 git clone https://forge.nemo-ocean.eu/nemo/nemo.git wed025_cntrl
@@ -13,9 +13,9 @@ cd wed025_cntrl
 git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # this is the commit from where my dev branch branched off 
 ```
 
-b) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
+1.2) Add the [arch-EX_METO_5.0.1.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_5.0.1.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
 
-c) Compile NEMO (after copying everything on exa)
+1.3) Compile NEMO (after copying everything on exa)
 
 First, add `NST` to the list of src code for the WED025 test-case in the `cfgs/ref_cfgs.txt` file:
 ```
@@ -30,9 +30,9 @@ source ~/NEMO/load_hpc_modules_xios3.sh # note, I use XIOS3@rev2734
 ./makenemo -m EX_METO -r WED025 -n WED025_agrif -j 8 --del_key 'key_isf' --add_key 'key_xios3 key_nosignedzero key_agrif'
 ```
 
-## EXPERIMENTS
+## 2) EXPERIMENTS
 
-### WORKING ENVIRONMENT
+### 2.1) WORKING ENVIRONMENT
 
 First, we create the working dir:
 
@@ -50,7 +50,7 @@ NB: In all the experiments:
 qsub run_nemo.sh
 ```
 
-### GENERAL MODIFICATIONS
+### 2.2) GENERAL MODIFICATIONS
 
 The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg` MUST be applied before running any of the numerical experiments:
 
@@ -74,7 +74,7 @@ The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_f
 rn_Dt      = 2400.
 ``` 
 
-### EXP ISF 
+### 2.3) EXP ISF 
 ```
 cd $DATADIR/WED025_exp/cntrl/isf
 
@@ -93,7 +93,7 @@ ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ref .
 
 We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
 
-### AGRIF_3
+### 2.4) EXP AGRIF_3
 
 ```
 cd $DATADIR/WED025_exp/cntrl/agrif_3
