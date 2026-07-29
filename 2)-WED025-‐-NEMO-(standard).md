@@ -87,6 +87,8 @@ We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) 
 ```
 cd $DATADIR/WED025_exp/cntrl/agrif_3
 
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/nemo .
+
 # PARENT
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
@@ -95,10 +97,9 @@ ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/domain_cfg.nc .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/*.xml .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/nemo .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ice_* .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ref .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/*.xml .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_* .
+ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ref .
 
 # CHILD
 ln -s $DATADIR//WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
