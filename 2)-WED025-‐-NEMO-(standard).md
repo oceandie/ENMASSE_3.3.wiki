@@ -146,18 +146,21 @@ ln -s namelist_ref 1_namelist_ref
 
 Modifications:
 
-*) Switch off open ISF related physics and numerics in `1_namelis_cfg`:
+*) In `1_namelis_cfg`:
 ```
-ln_isf          = .false.
-ln_isfcav_mlt   = .false.
-ln_isfpar_mlt   = .false.
-ln_hpg_isf      = .false.
-ln_hpg_sco      = .true.
+# AGRIF
 ln_agrif_2way   = .true.  !  activate two way nesting
 ln_chk_bathy    = .true.  !  =T  check the parent bathymetry
 ln_init_chfrpar = .true.
 ln_spc_dyn      = .false. !  use 0 as special value for dynamics
 ln_vert_remap   = .false. !  use vertical remapping
+
+# Switch off open ISF numerics and physics
+ln_isf          = .false.
+ln_isfcav_mlt   = .false.
+ln_isfpar_mlt   = .false.
+ln_hpg_isf      = .false.
+ln_hpg_sco      = .true.
 ```
 
 We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
