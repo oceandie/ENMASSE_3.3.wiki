@@ -155,13 +155,6 @@ ln_init_chfrpar = .true.
 ln_spc_dyn      = .false. !  use 0 as special value for dynamics
 ln_vert_remap   = .false. !  use vertical remapping
 
-# Switch off open ISF numerics and physics
-ln_isf          = .false.
-ln_isfcav_mlt   = .false.
-ln_isfpar_mlt   = .false.
-ln_hpg_isf      = .false.
-ln_hpg_sco      = .true.
-
 ln_tide         = .false.
 ln_bdy          = .false.
 
