@@ -119,24 +119,45 @@ ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ref .
 
 Modifications:
 
-*) Switch off open ISF physics and numerics in parent:
+*) Switch off open ISF related physics and numerics in `namelis_cfg`:
 ```
+ln_isf = .false.
+ln_isfcav_mlt = .false.
+ln_isfpar_mlt = .false.
+ln_hpg_isf  = .false.
+ln_hpg_sco  = .true.
 ```
 
 2.4.2) CHILD ancillary files:
 
 ```
-ln -s $DATADIR//WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll.nc
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_*.nc .
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/AGRIF_FixedGrids_1.in AGRIF_FixedGrids.in
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_icb_y* .
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_runoff.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/1_domain_cfg.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg 1_namelist_cfg
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_cfg 1_namelist_ice_cfg
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_ref 1_namelist_ice_ref
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ref 1_namelist_ref
+cp    namelist_cfg 1_namelist_cfg
+ln -s namelist_ice_cfg 1_namelist_ice_cfg
+ln -s namelist_ice_ref 1_namelist_ice_ref
+ln -s namelist_ref 1_namelist_ref
+```
+
+Modifications:
+
+*) Switch off open ISF related physics and numerics in `1_namelis_cfg`:
+```
+ln_isf          = .false.
+ln_isfcav_mlt   = .false.
+ln_isfpar_mlt   = .false.
+ln_hpg_isf      = .false.
+ln_hpg_sco      = .true.
+ln_agrif_2way   = .true.  !  activate two way nesting
+ln_chk_bathy    = .true.  !  =T  check the parent bathymetry
+ln_init_chfrpar = .true.
+ln_spc_dyn      = .false. !  use 0 as special value for dynamics
+ln_vert_remap   = .false. !  use vertical remapping
 ```
 
 We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
