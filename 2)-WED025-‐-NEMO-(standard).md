@@ -32,6 +32,8 @@ source ~/NEMO/load_hpc_modules_xios3.sh # note, I use XIOS3@rev2734
 
 ## EXPERIMENTS
 
+### WORKING ENVIRONMENT
+
 First, we create the working dir:
 
 ```
@@ -48,7 +50,31 @@ NB: In all the experiments:
 qsub run_nemo.sh
 ```
 
-### ISF 
+### GENERAL MODIFICATIONS
+
+The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg` MUST be applied before running any of the numerical experiments:
+
+*) River runoff time interpolation flag:  
+```
+!-----------------------------------------------------------------------  
+&namsbc_rnf    !   runoffs                                              (ln_rnf =T)  
+!-----------------------------------------------------------------------  
+   ln_rnf_icb   = .true.   !  read iceberg flux  
+   cn_dir      = './'      !  root directory for the runoff data location  
+   !___________!_________________________!___________________!___________!_____________!________!___________!__________________!__________!_______________!  
+   !           !  file name              ! frequency (hours) ! variable  ! time interp.!  clim  ! 'yearly'/ ! weights filename ! rotation ! land/sea mask !  
+   !           !                         !  (if <0  months)  !   name    !   (logical) !  (T/F) ! 'monthly' !                  ! pairing  !    filename   !  
+   sn_rnf      = 'WED025_runoff'         ,  -1               , 'runoff'  ,   .true.    , .true., 'yearly'  , ''               , ''       , ''  
+   sn_i_rnf    = 'WED025_icb'            ,  -1               , 'icb_melt',   .true.    ,.false., 'yearly'  , ''               , ''       , ''  
+/
+```
+
+*) Baroclinic time-step:
+```
+rn_Dt      = 2400.
+``` 
+
+### EXP ISF 
 ```
 cd $DATADIR/WED025_exp/cntrl/isf
 
@@ -63,21 +89,6 @@ ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/*.xml .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/nemo .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ice_* .
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ref .
-```
-
-Check in the `namelist_cfg` the following lines (especially `time interp.` flags):
-```
-!-----------------------------------------------------------------------  
-&namsbc_rnf    !   runoffs                                              (ln_rnf =T)  
-!-----------------------------------------------------------------------  
-   ln_rnf_icb   = .true.   !  read iceberg flux  
-   cn_dir      = './'      !  root directory for the runoff data location  
-   !___________!_________________________!___________________!___________!_____________!________!___________!__________________!__________!_______________!  
-   !           !  file name              ! frequency (hours) ! variable  ! time interp.!  clim  ! 'yearly'/ ! weights filename ! rotation ! land/sea mask !  
-   !           !                         !  (if <0  months)  !   name    !   (logical) !  (T/F) ! 'monthly' !                  ! pairing  !    filename   !  
-   sn_rnf      = 'WED025_runoff'         ,  -1               , 'runoff'  ,   .true.    , .true., 'yearly'  , ''               , ''       , ''  
-   sn_i_rnf    = 'WED025_icb'            ,  -1               , 'icb_melt',   .true.    ,.false., 'yearly'  , ''               , ''       , ''  
-/
 ```
 
 We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
