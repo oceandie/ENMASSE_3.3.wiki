@@ -1,16 +1,17 @@
-Here we test the standard NEMO-AGRIF code in three configurations of the WED025 testcase: 
+Here we test the new dev to enable open ISF in AGRIF zooms. Two configurations of the WED025 testcase are tested: 
 
-1) The standard 1/4 deg configuration with open ISF and no AGRIF zooms;
-2) A 1/4 deg configuration with closed ISF and one 1/12 deg AGRIF zoom with 1/4 deg bathymetry (inherited from the parent);
-3) A 1/4 deg configuration with closed ISF and one 1/12 deg AGRIF zoom with 1/12 deg bathymetry;
+1) A 1/4 deg configuration embedding a 1/12 deg AGRIF zoom with 1/4 deg bathymetry (inherited from the parent);
+2) A 1/4 deg configuration embedding a 1/12 deg AGRIF zoom with 1/12 deg bathymetry;
+
+In both configurations, both the parent and the children have open ISF activated.
 
 ## 1) COMPILATION
-1.1) Clone `branch_5.0`:
+1.1) Clone `799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part`:
 ``` 
 cd /data/users/diego.bruciaferri/NEMO/branch_5.0/
-git clone https://forge.nemo-ocean.eu/nemo/nemo.git wed025_cntrl
-cd wed025_cntrl
-git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # this is the commit from where my dev branch branched off 
+git clone https://forge.nemo-ocean.eu/nemo/nemo.git wed025_dev
+cd wed025_dev
+git switch 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
 ```
 
 1.2) Add the [arch-EX_METO_Gnu.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_Gnu.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
@@ -26,8 +27,7 @@ WED025 OCE ICE NST
 Then
 ```
 source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
-./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf -j 8 --add_key 'key_xios3 key_nosignedzero'
-./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif -j 8 --del_key 'key_isf' --add_key 'key_xios3 key_nosignedzero key_agrif'
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif -j 8 --add_key 'key_xios3 key_nosignedzero key_agrif'
 ```
 
 ## 2) EXPERIMENTS
