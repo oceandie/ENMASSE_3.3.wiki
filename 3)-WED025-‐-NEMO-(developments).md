@@ -37,7 +37,7 @@ source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
 First, we create the working dir:
 
 ```
-mkdir -p $DATADIR/WED025_exp/cntrl/{isf,agrif_3,agrif_2}
+mkdir -p $DATADIR/WED025_exp/dev/{agrif_3,agrif_2}
 ```
 
 NB: In all the experiments:
@@ -74,28 +74,9 @@ The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_f
 rn_Dt      = 2400.
 ``` 
 
-### 2.3) EXP ISF 
-```
-cd $DATADIR/WED025_exp/cntrl/isf
+### 2.3) EXP AGRIF_3
 
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/isfmlt_par.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/isf/domain_cfg.nc .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/*.xml .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/nemo .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ice_* .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_isf/EXP00/namelist_ref .
-```
-
-We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
-
-### 2.4) EXP AGRIF_3
-
-2.4.1) Working dir and NEMO executable:
+2.3.1) Working dir and NEMO executable:
 
 ```
 cd $DATADIR/WED025_exp/cntrl/agrif_3
@@ -103,7 +84,7 @@ cd $DATADIR/WED025_exp/cntrl/agrif_3
 ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/nemo .
 ```
 
-2.4.2) PARENT ancillary files: 
+2.3.2) PARENT ancillary files: 
 ```
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
@@ -128,7 +109,7 @@ ln_hpg_isf  = .false.
 ln_hpg_sco  = .true.
 ```
 
-2.4.2) CHILD ancillary files:
+2.3.2) CHILD ancillary files:
 
 ```
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
