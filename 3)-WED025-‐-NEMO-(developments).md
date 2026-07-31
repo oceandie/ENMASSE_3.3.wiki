@@ -3,7 +3,10 @@ Here we test the new dev to enable open ISF in AGRIF zooms. Two configurations o
 1) A 1/4 deg configuration embedding a 1/12 deg AGRIF zoom with 1/4 deg bathymetry (inherited from the parent);
 2) A 1/4 deg configuration embedding a 1/12 deg AGRIF zoom with 1/12 deg bathymetry;
 
-In both configurations, both the parent and the children have open ISF activated.
+Two different type of experiments will be conducted with both configurations: 
+
+1) **Both parent and child have closed ISF**: the results of this exp will be compared with the twin ones described [here](https://github.com/oceandie/ENMASSE_3.3/wiki/2)-WED025-%E2%80%90-NEMO-(standard)#2-experiments) to make sure that our new developments do not change the standard behaviour of NEMO.
+2) **Both parent and child have open ISF activated**: the results of this exp will demonstrate the new capability of this work. 
 
 ## 1) COMPILATION
 1.1) Clone `799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part`:
@@ -37,7 +40,7 @@ source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
 First, we create the working dir:
 
 ```
-mkdir -p $DATADIR/WED025_exp/dev/{agrif_3,agrif_2}
+mkdir -p $DATADIR/WED025_exp/dev/{agrif_3,agrif_2,isf_agrif_3,isf_agrif_2}
 ```
 
 NB: In all the experiments:
@@ -81,7 +84,7 @@ rn_Dt      = 2400.
 ```
 cd $DATADIR/WED025_exp/cntrl/agrif_3
 
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/nemo .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/nemo .
 ```
 
 2.3.2) PARENT ancillary files: 
@@ -93,9 +96,9 @@ cp    $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/domain_cfg.nc .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/*.xml .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ice_* .
-ln -s ~/NEMO/branch_5.0/wed025_cntrl/cfgs/WED025_agrif/EXP00/namelist_ref .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/*.xml .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ice_* .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ref .
 ```
 
 Modifications:
@@ -120,6 +123,66 @@ ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/AGRIF_FixedGrids_1.i
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_icb_y* .
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_runoff.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/1_domain_cfg.nc .
+cp    namelist_cfg 1_namelist_cfg
+ln -s namelist_ice_cfg 1_namelist_ice_cfg
+ln -s namelist_ice_ref 1_namelist_ice_ref
+ln -s namelist_ref 1_namelist_ref
+```
+
+Modifications:
+
+*) In `1_namelis_cfg`:
+```
+# AGRIF
+ln_agrif_2way   = .true.  !  activate two way nesting
+ln_chk_bathy    = .true.  !  =T  check the parent bathymetry
+ln_init_chfrpar = .true.
+ln_spc_dyn      = .false. !  use 0 as special value for dynamics
+ln_vert_remap   = .false. !  use vertical remapping
+
+ln_tide         = .false.
+ln_bdy          = .false.
+
+ln_timing       = .false. 
+```
+
+We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
+
+### 2.4) EXP ISF_AGRIF_3
+
+2.3.1) Working dir and NEMO executable:
+
+```
+cd $DATADIR/WED025_exp/cntrl/isf_agrif_3
+
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/nemo .
+```
+
+2.3.2) PARENT ancillary files: 
+```
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/isfmlt_par.nc .
+cp    $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/isf_agrif_3/domain_cfg.nc .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/*.xml .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ice_* .
+ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ref .
+```
+
+2.3.2) CHILD ancillary files:
+
+```
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll_WED025.nc
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_bicub.nc 1_weights_bicubic_JRA.nc
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_bilin.nc 1_weights_bilin_JRA.nc
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/AGRIF_FixedGrids_1.in AGRIF_FixedGrids.in
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_icb_y* .
+ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_runoff.nc .
+ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/isf_agrif_3/1_domain_cfg.nc .
 cp    namelist_cfg 1_namelist_cfg
 ln -s namelist_ice_cfg 1_namelist_ice_cfg
 ln -s namelist_ice_ref 1_namelist_ice_ref
