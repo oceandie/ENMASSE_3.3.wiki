@@ -200,6 +200,8 @@ ln_init_chfrpar = .true.
 ln_spc_dyn      = .false. !  use 0 as special value for dynamics
 ln_vert_remap   = .false. !  use vertical remapping
 
+ln_isfpar_mlt   = .false. 
+
 ln_tide         = .false.
 ln_bdy          = .false.
 
