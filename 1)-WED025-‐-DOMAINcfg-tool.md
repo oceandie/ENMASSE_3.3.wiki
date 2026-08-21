@@ -208,3 +208,18 @@ ln_remove_closedseas = .false.
 70 130 140 220 3 3 3
 0
 ```
+
+#### d) AGRIF_2
+```
+mkdir agrif_2
+cd agrif_2
+ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
+ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
+cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
+ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_ref .
+ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
+cp     namelist_ref 1_namelist_ref
+cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
+cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
+```
+TBC
