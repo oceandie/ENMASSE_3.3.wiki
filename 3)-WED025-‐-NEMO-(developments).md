@@ -35,7 +35,18 @@ source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
 
 ## 2) EXPERIMENTS
 
-### 2.1) WORKING ENVIRONMENT
+### 2.1) LIST OF EXPERIMENTS
+
+| EXP NAME            | ISF | AGRIF | TIDES | Child bathy/isf_draft | Tested | Succesfull |
+| --------------------| --- | ----- | ----- | --------------------- | ------ | ---------- |
+| AGRIF_3             |  N  |  Y    |   Y   | `nn_bathy = 3`        |  [x]   |    [x]     |
+| ISF_AGRIF_3_notide  |  Y  |  Y    |   N   | `nn_bathy = 3`        |  [x]   |    [ ]     | 
+| ISF_AGRIF_3_yestide |  Y  |  Y    |   Y   | `nn_bathy = 3`        |  [x]   |    [ ]     | 
+| AGRIF_2             |  N  |  Y    |   Y   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
+| ISF_AGRIF_2_no_tide |  Y  |  Y    |   N   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
+| ISF_AGRIF_2_yestide |  Y  |  Y    |   Y   | `nn_bathy = 2`        |  [x]   |    [ ]     |
+
+### 2.2) WORKING ENVIRONMENT
 
 First, we create the working dir:
 
@@ -53,7 +64,7 @@ NB: In all the experiments:
 qsub run_nemo.sh
 ```
 
-### 2.2) GENERAL MODIFICATIONS
+### 2.3) GENERAL MODIFICATIONS
 
 The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg` MUST be applied before running any of the numerical experiments:
 
@@ -77,9 +88,9 @@ The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_f
 rn_Dt      = 2400.
 ``` 
 
-### 2.3) EXP AGRIF_3
+### 2.4) EXP AGRIF_3
 
-2.3.1) Working dir and NEMO executable:
+2.4.1) Working dir and NEMO executable:
 
 ```
 cd $DATADIR/WED025_exp/cntrl/agrif_3
@@ -87,7 +98,7 @@ cd $DATADIR/WED025_exp/cntrl/agrif_3
 ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/nemo .
 ```
 
-2.3.2) PARENT ancillary files: 
+2.4.2) PARENT ancillary files: 
 ```
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
@@ -112,7 +123,7 @@ ln_hpg_isf  = .false.
 ln_hpg_sco  = .true.
 ```
 
-2.3.2) CHILD ancillary files:
+2.4.3) CHILD ancillary files:
 
 ```
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
@@ -148,9 +159,9 @@ ln_timing       = .false.
 
 We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
 
-### 2.4) EXP ISF_AGRIF_3
+### 2.5) EXP ISF_AGRIF_3
 
-2.3.1) Working dir and NEMO executable:
+2.5.1) Working dir and NEMO executable:
 
 ```
 cd $DATADIR/WED025_exp/cntrl/isf_agrif_3
@@ -158,7 +169,7 @@ cd $DATADIR/WED025_exp/cntrl/isf_agrif_3
 ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/nemo .
 ```
 
-2.3.2) PARENT ancillary files: 
+2.5.2) PARENT ancillary files: 
 ```
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
@@ -172,7 +183,7 @@ ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ice_* .
 ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ref .
 ```
 
-2.3.2) CHILD ancillary files:
+2.5.3) CHILD ancillary files:
 
 ```
 ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
