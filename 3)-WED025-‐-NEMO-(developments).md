@@ -44,7 +44,7 @@ source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
 | ISF_AGRIF_3_yestide |  Y  |  Y    |   Y   | `nn_bathy = 3`        |  [x]   |    [ ]     | 
 | AGRIF_2             |  N  |  Y    |   Y   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
 | ISF_AGRIF_2_no_tide |  Y  |  Y    |   N   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
-| ISF_AGRIF_2_yestide |  Y  |  Y    |   Y   | `nn_bathy = 2`        |  [x]   |    [ ]     |
+| ISF_AGRIF_2_yestide |  Y  |  Y    |   Y   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
 
 ### 2.2) WORKING ENVIRONMENT
 
