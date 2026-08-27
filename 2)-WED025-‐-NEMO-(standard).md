@@ -26,8 +26,8 @@ WED025 OCE ICE NST
 Then
 ```
 source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
-./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf -j 8 --add_key 'key_xios3 key_nosignedzero'
-./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif -j 8 --del_key 'key_isf' --add_key 'key_xios3 key_nosignedzero key_agrif'
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif -j 8 --del_key 'key_isf key_vco_1d3d' --add_key 'key_vco_3d  key_xios3 key_nosignedzero key_agrif'
 ```
 
 ## 2) EXPERIMENTS
