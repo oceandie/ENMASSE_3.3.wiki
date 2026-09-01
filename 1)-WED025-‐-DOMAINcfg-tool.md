@@ -82,12 +82,12 @@ rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line
 
 | EXP NAME       | ISF | AGRIF | NEMO branch | Child's refinement factor | Child bathy/isf_draft | Aim of the test                                     | Tested |
 | -------------- | --- | ----- | ----------- | ------------------------- | --------------------- | --------------------------------------------------- | ------ |
-| ISF_c          |  Y  |  N    |     main    |           n.a.            |         n.a.          | ISF control                                         |   [x]  |
-| ISF_d          |  Y  |  N    |     795     |           n.a.            |         n.a.          | against ISF_c (not breaking previous functionality) |   [x]  |
-| AGRIF_r3b2_c   |  N  |  Y    |     main    |            3              |     `nn_bathy = 2`    | AGRIF control                                       |   [x]  |
-| AGRIF_r3b2_d   |  N  |  Y    |     795     |            3              |     `nn_bathy = 2`    | against AGRIF_r3b2_c (not breaking previous functionality) |   [x]  |
-| ISF_AGRIF_r1b3 |  Y  |  Y    |     795     |            1              |     `nn_bathy = 3`    | against ISF_c (testing new functionality)           |   [x]  |
-| ISF_AGRIF_r3b2 |  Y  |  Y    |     795     |            3              |     `nn_bathy = 2`    | against ISF_c (testing new functionality)           |   [x]  |
+| `ISF_c`          |  Y  |  N    |     main    |           n.a.            |         n.a.          | ISF control                                         |   [x]  |
+| `ISF_d`          |  Y  |  N    |     795     |           n.a.            |         n.a.          | against `ISF_c` (not breaking previous functionality) |   [x]  |
+| `AGRIF_r3b2_c`   |  N  |  Y    |     main    |            3              |     `nn_bathy = 2`    | AGRIF control                                       |   [x]  |
+| `AGRIF_r3b2_d`   |  N  |  Y    |     795     |            3              |     `nn_bathy = 2`    | against `AGRIF_r3b2_c` (not breaking previous functionality) |   [x]  |
+| `ISF_AGRIF_r1b3` |  Y  |  Y    |     795     |            1              |     `nn_bathy = 3`    | against `ISF_c` (testing new functionality)           |   [x]  |
+| `ISF_AGRIF_r3b2` |  Y  |  Y    |     795     |            3              |     `nn_bathy = 2`    | against `ISF_c` (testing new functionality)           |   [x]  |
 
 To launch the exp, I use [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
 
