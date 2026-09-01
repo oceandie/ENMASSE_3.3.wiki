@@ -59,6 +59,9 @@ jpkdta = 75 ! number of levels ( >= jpk )
 Ni0glo = 322 ! 1st dimension of global domain --> i =jpidta  
 Nj0glo = 328 ! 2nd - - --> j =jpjdta  
 jpkglo = 75  
+
+Check whether you need to adapt ln_dept_mid = .true.
+
 ```
  *) Minimum thickness of the ice shelf draft and water column thickness
 
