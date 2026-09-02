@@ -130,6 +130,8 @@ cd ${WRK}/agrif_r3b2_c
 ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
 ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
 cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
+ln -s ../WED025_agrif_demonstrator_ancils/1_bathy_meter_WED025.r3.nc 1_bathy_meter.nc
+ln -s ../WED025_agrif_demonstrator_ancils/1_coordinates_WED025.r3.nc 1_coordinates.nc
 ln -s  ~/NEMO/enmasse/main_agrif/tools/DOMAINcfg/namelist_ref .
 ln -s  ~/NEMO/enmasse/main_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
 cp     namelist_ref 1_namelist_ref
@@ -150,8 +152,7 @@ ln_isfcav = .false.
 ##### `1_namelist_cfg`:
 ```
 &namdom
-nn_bathy    =    3
-ln_lin_int  = .false.
+nn_bathy    =    2
 
 &namcfg
 ln_dept_mid = .true.
