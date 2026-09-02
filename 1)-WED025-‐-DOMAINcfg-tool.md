@@ -38,35 +38,32 @@ cd ~/NEMO/main/795_domcfg_agrif/tools
 ## DOMCFG TESTS
 
 ### 1) Working dir:
-a) `mkdir -p $DATADIR/DOMAINcfg_exp/WED025_v5; cd $DATADIR/DOMAINcfg_exp/WED025_v5`
+a) `WRK="$DATADIR/DOMAINcfg_exp/WED025_enmasse"; mkdir -p ${WRK}; cd ${WRK}`
 
-b) Download the `WED025_demonstrator_forcings.tar.zip` data from https://zenodo.org/records/6817000 into `$DATADIR/DOMAINcfg_exp/WED025_v5/`. Then
+b) Download the `WED025_demonstrator_forcings.tar.zip` data from https://zenodo.org/records/6817000 into `${WRK}`. Then
 ```
 unzip -p WED025_demonstrator_forcings.tar.zip | tar -xf -
 ```
 
-b) Download the `WED025_agrif_demonstrator_ancils.tar.zip` data from ADD ZENODO ARCHIVE into `$DATADIR/DOMAINcfg_exp/WED025_v5/`. Then
+b) Download the `WED025_agrif_demonstrator_ancils.tar.zip` data from ADD ZENODO ARCHIVE into `${WRK}`. Then
 ```
 unzip -p WED025_agrif_demonstrator_ancils.tar.zip | tar -xf -
 ```
 
-d) Modify `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg_dom` to adapt
+d) Modify `${WRK}/WED025_demonstrator_forcings/namelist_cfg_dom` to adapt
 
- *) Dimensions and name of the configuration:
+ *) Dimensions of the configuration and depth convention for T-levels (in theory needed only for AGRIF case, but in this way we are consistent):
 ```
 !-----------------------------------------------------------------------  
 &namcfg ! parameters of the configuration  
 !-----------------------------------------------------------------------  
-cp_cfg = "WED" ! name of the configuration  
+ln_dept_mid = .true.
 jpidta = 322 ! 1st lateral dimension ( >= jpi )  
 jpjdta = 328 ! 2nd " " ( >= jpj )  
 jpkdta = 75 ! number of levels ( >= jpk )  
 Ni0glo = 322 ! 1st dimension of global domain --> i =jpidta  
 Nj0glo = 328 ! 2nd - - --> j =jpjdta  
 jpkglo = 75  
-
-Check whether you need to adapt ln_dept_mid = .true.
-
 ```
  *) Minimum thickness of the ice shelf draft and water column thickness
 
