@@ -151,9 +151,6 @@ ln_isfcav = .false.
 
 ##### `1_namelist_cfg`:
 ```
-&namdom
-nn_bathy    =    2
-
 &namcfg
 ln_dept_mid = .true.
 cp_cfg      = "WED" 
@@ -170,7 +167,6 @@ ln_domclo = .false.
 
 &namagrif
 ln_remove_closedseas = .false.
-
 ```
 
 ##### `AGRIF_FixedGrids.in`
