@@ -3,8 +3,6 @@
 ``` 
 cd /data/users/diego.bruciaferri/NEMO/main/
 git clone https://forge.nemo-ocean.eu/nemo/nemo.git 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part
-cd 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part
-git switch 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part
 ```
 
 ### 2) Copying to the HPC
