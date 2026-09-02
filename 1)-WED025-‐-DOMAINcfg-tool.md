@@ -12,26 +12,37 @@ git switch 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-p
 We transfer everything on the HPC since it is where we are going to test our developments.
 
 ```
-rsync -avzP 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part/ exab:/home/users/diego.bruciaferri/NEMO/main/795_domcfg_no_agrif
-rsync -avzP 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part/ exab:/home/users/diego.bruciaferri/NEMO/main/795_domcfg_agrif
+rsync -avzP 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/main_noagrif
+rsync -avzP 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/main_agrif
+rsync -avzP 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/795_noagrif
+rsync -avzP 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/795_agrif
 ```
 
 ### 3) Compile DOMAINcfg tool
 
 `source ~/NEMO/load_hpc_modules_xios3.sh # N.B: I use XIOS3@rev2734`
 
-#### a) NO AGRIF case (CNTRL):
+#### a) NO-AGRIF cases:
 ```
-cd ~/NEMO/main/795_domcfg_no_agrif/tools
+cd ~/NEMO/enmasse/795_noagrif/tools
+git switch 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part
+./maketools -n DOMAINcfg -m EX_METO
+
+cd ~/NEMO/enmasse/main_noagrif/tools
+cp ~/NEMO/enmasse/795_noagrif/arch/UKMO/arch-EX_METO.fcm ../arch/UKMO/
 ./maketools -n DOMAINcfg -m EX_METO
 ```
 
-#### b) AGRIF case: 
-First, add `key_agrif` to `~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/cpp_DOMAINcfg.fcm`.
-Then,
-
+#### b) AGRIF cases:
 ```
-cd ~/NEMO/main/795_domcfg_agrif/tools
+cd ~/NEMO/enmasse/795_agrif/tools
+git switch 795-enable-open-under-ice-shelves-cavities-in-agrif-zooms-domaincfg-part
+Add `key_agrif` to `DOMAINcfg/cpp_DOMAINcfg.fcm`.
+./maketools -n DOMAINcfg -m EX_METO
+
+cd ~/NEMO/enmasse/main_agrif/tools
+cp ~/NEMO/enmasse/795_agrif/arch/UKMO/arch-EX_METO.fcm ../arch/UKMO/
+Add `key_agrif` to `DOMAINcfg/cpp_DOMAINcfg.fcm`.
 ./maketools -n DOMAINcfg -m EX_METO
 ```
 
@@ -88,31 +99,44 @@ rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line
 
 To launch the exp, I use [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
 
-#### a) ISF
+#### ISF_c
 ```
-mkdir isf
-cd isf
+mkdir ${WRK}/isf_c
+cd ${WRK}/isf_c
 ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
 ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
 ln -s ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
-ln -s ~/NEMO/main/795_domcfg_no_agrif/tools/DOMAINcfg/namelist_ref .
-ln -s ~/NEMO/main/795_domcfg_no_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
+ln -s ~/NEMO/enmasse/main_noagrif/tools/DOMAINcfg/namelist_ref .
+ln -s ~/NEMO/enmasse/main_noagrif/tools/DOMAINcfg/make_domain_cfg.exe .
 
 qsub run_domcfg.sh
 ```
 
-#### b) AGRIF_3
+#### ISF_d
 ```
-mkdir agrif_3
-cd agrif_3
+mkdir ${WRK}/isf_d
+cd ${WRK}/isf_d
+ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
+ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
+ln -s ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
+ln -s ~/NEMO/enmasse/795_noagrif/tools/DOMAINcfg/namelist_ref .
+ln -s ~/NEMO/enmasse/795_noagrif/tools/DOMAINcfg/make_domain_cfg.exe .
+
+qsub run_domcfg.sh
+```
+
+#### AGRIF_r3b2_c
+```
+mkdir ${WRK}/agrif_r3b2_c
+cd ${WRK}/agrif_r3b2_c
 ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
 ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
 cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
-ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_ref .
-ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
+ln -s  ~/NEMO/enmasse/main_agrif/tools/DOMAINcfg/namelist_ref .
+ln -s  ~/NEMO/enmasse/main_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
 cp     namelist_ref 1_namelist_ref
-cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
-cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
+cp     ~/NEMO/enmasse/main_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
+cp     ~/NEMO/enmasse/main_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
 ```
 We then modify the following variables 
 
@@ -120,9 +144,6 @@ We then modify the following variables
 ```
 &namdom
 cn_bath = 'Bathymetry'
-
-&namcfg
-ln_dept_mid = .true.
 
 &namzgr
 ln_isfcav = .false.
