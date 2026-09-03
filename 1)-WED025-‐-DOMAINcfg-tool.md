@@ -312,6 +312,11 @@ We then modify the following variables
 ##### `1_namelist_cfg`:
 
 ```
+&namdom
+cn_fisfd = 'bathy_meter.nc'
+cn_bath  = 'Bathymetry_isf'
+cn_visfd = 'isf_draft'
+
 &namcfg
 ln_dept_mid = .true.
 cp_cfg      = "WED" 
