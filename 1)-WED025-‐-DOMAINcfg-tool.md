@@ -244,12 +244,6 @@ cp     ~/NEMO/enmasse/795_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
 ```
 We then modify the following variables 
 
-##### `namelist_cfg`:
-```
-&namcfg
-ln_dept_mid = .true.
-```
-
 ##### `1_namelist_cfg`:
 ```
 &namdom
@@ -259,7 +253,7 @@ ln_lin_int  = .false.
 &namcfg
 ln_dept_mid = .true.
 cp_cfg      = "WED" 
-jp_cfg      = 025   
+jp_cfg      = 25   
 jpidta      = 68
 jpjdta      = 88
 jpkdta      = 75   
@@ -272,6 +266,19 @@ ln_domclo = .false.
 
 &namzgr
 ln_isfcav   = .true.
+
+&namzgr_isf
+rn_isfdep_min  = 20.     
+rn_glhw_min    =  0.01   
+rn_isfhw_min   = 10       
+ln_isfchannel  = .false.  
+ln_isfconnect  = .false. 
+nn_kisfmax     = 999   
+rn_zisfmax     = 7000.  
+ln_isfcheminey = .true. 
+ln_isfsubgl    = .true. 
+rn_isfsubgllon =  0.0    
+rn_isfsubgllat =  0.0     
 
 &namagrif
 ln_remove_closedseas = .false.
