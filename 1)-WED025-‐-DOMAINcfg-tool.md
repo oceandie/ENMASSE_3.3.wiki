@@ -97,7 +97,9 @@ rn_glhw_min = 0.01 ! minimum water column thickness to define the grounding line
 
 To launch the exp, I use [run_domcfg.sh](https://github.com/oceandie/ENMASSE_3.3/blob/main/run_domcfg.sh).
 
-#### ISF_c
+### 3) Setting up the experiments
+
+#### a) ISF_c
 ```
 mkdir ${WRK}/isf_c
 cd ${WRK}/isf_c
@@ -110,7 +112,7 @@ ln -s ~/NEMO/enmasse/main_noagrif/tools/DOMAINcfg/make_domain_cfg.exe .
 qsub run_domcfg.sh
 ```
 
-#### ISF_d
+#### b) ISF_d
 ```
 mkdir ${WRK}/isf_d
 cd ${WRK}/isf_d
@@ -123,7 +125,7 @@ ln -s ~/NEMO/enmasse/795_noagrif/tools/DOMAINcfg/make_domain_cfg.exe .
 qsub run_domcfg.sh
 ```
 
-#### AGRIF_r3b2_c
+#### c) AGRIF_r3b2_c
 ```
 mkdir ${WRK}/agrif_r3b2_c
 cd ${WRK}/agrif_r3b2_c
@@ -176,7 +178,7 @@ ln_remove_closedseas = .false.
 0
 ```
 
-#### AGRIF_r3b2_d
+#### d) AGRIF_r3b2_d
 ```
 mkdir ${WRK}/agrif_r3b2_d
 cd ${WRK}/agrif_r3b2_d
@@ -229,7 +231,7 @@ ln_remove_closedseas = .false.
 0
 ```
 
-#### ISF_AGRIF_r1b3
+#### e) ISF_AGRIF_r1b3
 ```
 mkdir ${WRK}/isf_agrif_r1b3
 cd ${WRK}/isf_agrif_r1b3
@@ -291,7 +293,7 @@ ln_remove_closedseas = .false.
 0
 ```
 
-#### ISF_AGRIF_r3b2
+#### f) ISF_AGRIF_r3b2
 ```
 mkdir ${WRK}/isf_agrif_r3b2
 cd ${WRK}/isf_agrif_r3b2
