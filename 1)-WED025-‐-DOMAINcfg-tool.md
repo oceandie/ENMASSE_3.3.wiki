@@ -293,8 +293,8 @@ ln_remove_closedseas = .false.
 
 #### ISF_AGRIF_r3b2
 ```
-mkdir isf_agrif_r3b2
-cd isf_agrif_r3b2
+mkdir ${WRK}/isf_agrif_r3b2
+cd ${WRK}/isf_agrif_r3b2
 ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
 ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
 cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
