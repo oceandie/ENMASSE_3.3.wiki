@@ -1,13 +1,5 @@
 Here we test the new dev to enable open ISF in AGRIF zooms. Two configurations of the WED025 testcase are tested: 
 
-1) A 1/4 deg configuration embedding a 1/12 deg AGRIF zoom with 1/4 deg bathymetry (inherited from the parent);
-2) A 1/4 deg configuration embedding a 1/12 deg AGRIF zoom with 1/12 deg bathymetry;
-
-Two different type of experiments will be conducted with both configurations: 
-
-1) **Both parent and child have closed ISF**: the results of this exp will be compared with the twin ones described [here](https://github.com/oceandie/ENMASSE_3.3/wiki/2)-WED025-%E2%80%90-NEMO-(standard)#2-experiments) to make sure that our new developments do not change the standard behaviour of NEMO.
-2) **Both parent and child have open ISF activated**: the results of this exp will demonstrate the new capability of this work. 
-
 ## 1) COMPILATION
 1.1) Clone `799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part`:
 ``` 
@@ -37,14 +29,13 @@ source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
 
 ### 2.1) LIST OF EXPERIMENTS
 
-| EXP NAME            | ISF | AGRIF | TIDES | Child bathy/isf_draft | Tested | Succesfull |
-| --------------------| --- | ----- | ----- | --------------------- | ------ | ---------- |
-| AGRIF_3             |  N  |  Y    |   Y   | `nn_bathy = 3`        |  [x]   |    [x]     |
-| ISF_AGRIF_3_notide  |  Y  |  Y    |   N   | `nn_bathy = 3`        |  [x]   |    [ ]     | 
-| ISF_AGRIF_3_yestide |  Y  |  Y    |   Y   | `nn_bathy = 3`        |  [x]   |    [ ]     | 
-| AGRIF_2             |  N  |  Y    |   Y   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
-| ISF_AGRIF_2_no_tide |  Y  |  Y    |   N   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
-| ISF_AGRIF_2_yestide |  Y  |  Y    |   Y   | `nn_bathy = 2`        |  [ ]   |    [ ]     |
+| EXP NAME         | ISF | AGRIF | Child's refinement factor | Child bathy/isf_draft | Successfully tested |
+| ---------------- | --- | ----- | ------------------------- | --------------------- | ------------------- |
+| `ISF`            |  Y  |  N    |            n.a.           |        n.a.           |       [ ]           |
+| `AGRIF_r3b2`     |  N  |  Y    |             3             | `nn_bathy = 2`        |       [ ]           | 
+| `ISF_AGRIF_r1b3` |  Y  |  Y    |             1             | `nn_bathy = 3`        |       [ ]           | 
+| `ISF_AGRIF_r3b2` |  Y  |  Y    |             3             | `nn_bathy = 2`        |       [ ]           |
+
 
 ### 2.2) WORKING ENVIRONMENT
 
