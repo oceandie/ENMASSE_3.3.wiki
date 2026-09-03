@@ -229,18 +229,18 @@ ln_remove_closedseas = .false.
 0
 ```
 
-#### c) ISF_AGRIF_3
+#### ISF_AGRIF_r1b3
 ```
-mkdir isf_agrif_3
-cd isf_agrif_3
+mkdir isf_agrif_r1b3
+cd isf_agrif_r1b3
 ln -s ../WED025_demonstrator_forcings/bathy_meter_WED025.nc bathy_meter.nc
 ln -s ../WED025_demonstrator_forcings/coordinates_WED025.nc coordinates.nc
 cp    ../WED025_demonstrator_forcings/namelist_cfg_dom namelist_cfg
-ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_ref .
-ln -s  ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
+ln -s  ~/NEMO/enmasse/795_agrif/tools/DOMAINcfg/namelist_ref .
+ln -s  ~/NEMO/enmasse/795_agrif/tools/DOMAINcfg/make_domain_cfg.exe .
 cp     namelist_ref 1_namelist_ref
-cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
-cp     ~/NEMO/main/795_domcfg_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
+cp     ~/NEMO/enmasse/795_agrif/tools/DOMAINcfg/namelist_cfg 1_namelist_cfg
+cp     ~/NEMO/enmasse/795_agrif/tools/DOMAINcfg/AGRIF_FixedGrids.in .
 ```
 We then modify the following variables 
 
@@ -259,12 +259,12 @@ ln_lin_int  = .false.
 &namcfg
 ln_dept_mid = .true.
 cp_cfg      = "WED" 
-jp_cfg      = 12   
-jpidta      = 188
-jpjdta      = 248
+jp_cfg      = 025   
+jpidta      = 68
+jpjdta      = 88
 jpkdta      = 75   
-Ni0glo      = 188
-Nj0glo      = 248
+Ni0glo      = 68
+Nj0glo      = 88
 jpkglo      = 75
 jperio      = 0   
 ln_use_jattr = .false.  
@@ -280,7 +280,7 @@ ln_remove_closedseas = .false.
 ##### `AGRIF_FixedGrids.in`
 ```
 1
-70 130 140 220 3 3 3
+70 130 140 220 1 1 1
 0
 ```
 
