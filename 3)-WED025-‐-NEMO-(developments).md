@@ -1,28 +1,51 @@
-Here we test the new dev to enable open ISF in AGRIF zooms. Two configurations of the WED025 testcase are tested: 
+Here we test the new dev to enable open ISF in AGRIF zooms.
 
-## 1) COMPILATION
-1.1) Clone `799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part`:
+## COMPILATION
+### 1) Clone the development branch
 ``` 
 cd /data/users/diego.bruciaferri/NEMO/branch_5.0/
-git clone https://forge.nemo-ocean.eu/nemo/nemo.git wed025_dev
-cd wed025_dev
+git clone https://forge.nemo-ocean.eu/nemo/nemo.git 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
+```
+
+### 2) Copying to the HPC
+
+We transfer everything on the HPC since it is where we are going to test our developments.
+
+```
+rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/branch_5.0_noagrif
+rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/branch_5.0_agrif
+rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/799_noagrif
+rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/799_agrif
+```
+
+### 3) Compile DOMAINcfg tool
+
+`source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734`
+
+#### a) no-AGRIF cases:
+```
+cd ~/NEMO/enmasse/799_noagrif/
 git switch 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
+
+cd ~/NEMO/enmasse/branch_5.0_noagrif/
+cp ~/NEMO/enmasse/799_noagrif/arch/UKMO/arch-EX_METO.fcm ../arch/UKMO/
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
 ```
 
-1.2) Add the [arch-EX_METO_Gnu.fcm](https://github.com/oceandie/ENMASSE_3.3/blob/main/arch-EX_METO_Gnu.fcm) arch file for the new supercomputer to `wed025_cntrl/arch/UKMO`.
-
-1.3) Compile NEMO (after copying everything on exa)
-
-First, add `NST` to the list of src code for the WED025 test-case in the `cfgs/ref_cfgs.txt` file:
+#### a) AGRIF cases:
 ```
-...
-WED025 OCE ICE NST
-```
+cd ~/NEMO/enmasse/799_agrif/
+git switch 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
+sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv cfgs/ref_cfgs.txt.tmp cfgs/ref_cfgs.txt
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif_3d -j 8 --del_key 'key_vco_1d3d key_isf' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_agrif_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
 
-Then
-```
-source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734
-./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d  key_xios3 key_nosignedzero key_agrif'
+cd ~/NEMO/enmasse/branch_5.0_agrif/
+cp ~/NEMO/enmasse/799_agrif/arch/UKMO/arch-EX_METO.fcm ../arch/UKMO/
+sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv cfgs/ref_cfgs.txt.tmp cfgs/ref_cfgs.txt
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif_3d -j 8 --del_key 'key_vco_1d3d key_isf' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
+./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_agrif_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
 ```
 
 ## 2) EXPERIMENTS
