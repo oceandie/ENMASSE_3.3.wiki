@@ -110,7 +110,46 @@ nn_itend   =  1116
 ln_zad_Aimp = .true.
 ```
 
-### 2.4) EXP AGRIF_3
+### EXP `ISF_c`
+```
+mkdir ${WRK}/isf_c
+cd ${WRK}/isf_c
+
+ln -s ${DOM}/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/isfmlt_par.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/namelist_cfg .
+ln -s ${DOM}/WED025_demonstrator_forcings/*JRA* .
+ln -s ${DOM}/WED025_demonstrator_forcings/WED025_* .
+ln -s ${DOM}/isf_c/domain_cfg.nc .
+ln -s ~/NEMO/enmasse/branch_5.0_noagrif/cfgs/WED025_isf_3d/EXP00/*.xml .
+ln -s ~/NEMO/enmasse/branch_5.0_noagrif/cfgs/WED025_isf_3d/EXP00/nemo .
+ln -s ~/NEMO/enmasse/branch_5.0_noagrif/cfgs/WED025_isf_3d/EXP00/namelist_ice_* .
+ln -s ~/NEMO/enmasse/branch_5.0_noagrif/cfgs/WED025_isf_3d/EXP00/namelist_ref .
+```
+We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
+
+### EXP `ISF_d`
+```
+mkdir ${WRK}/isf_d
+cd ${WRK}/isf_d
+
+ln -s ${DOM}/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/isfmlt_par.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/namelist_cfg .
+ln -s ${DOM}/WED025_demonstrator_forcings/*JRA* .
+ln -s ${DOM}/WED025_demonstrator_forcings/WED025_* .
+ln -s ${DOM}/isf_d/domain_cfg.nc .
+ln -s ~/NEMO/enmasse/799_noagrif/cfgs/WED025_isf_3d/EXP00/*.xml .
+ln -s ~/NEMO/enmasse/799_noagrif/cfgs/WED025_isf_3d/EXP00/nemo .
+ln -s ~/NEMO/enmasse/799_noagrif/cfgs/WED025_isf_3d/EXP00/namelist_ice_* .
+ln -s ~/NEMO/enmasse/799_noagrif/cfgs/WED025_isf_3d/EXP00/namelist_ref .
+```
+We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
+
+
+
 
 2.4.1) Working dir and NEMO executable:
 
