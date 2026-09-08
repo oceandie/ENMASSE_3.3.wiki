@@ -64,13 +64,12 @@ sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv 
 
 ### 2.2) WORKING ENVIRONMENT
 
-First, we create the working dir:
-
 ```
-mkdir -p $DATADIR/WED025_exp/dev/{agrif_3,agrif_2,isf_agrif_3,isf_agrif_2}
+WRK="${DATADIR}/WED025_exp/enmasse"; mkdir -p ${WRK}; cd ${WRK}
+DOM="${DATADIR}/DOMAINcfg_exp/WED025_enmasse"
 ```
 
-NB: In all the experiments:
+NB: For all the experiments:
 
 *) We copy in the work directory [bind_list.py](https://github.com/oceandie/ENMASSE_3.3/blob/main/bind_list.py);
 
@@ -82,7 +81,7 @@ qsub run_nemo.sh
 
 ### 2.3) GENERAL MODIFICATIONS
 
-The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg` MUST be applied before running any of the numerical experiments:
+The following changes to `${DOM}/WED025_demonstrator_forcings/namelist_cfg` MUST be applied before running any of the numerical experiments:
 
 *) River runoff time interpolation flag:  
 ```
@@ -102,7 +101,14 @@ The following changes to `$DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_f
 *) Baroclinic time-step:
 ```
 rn_Dt      = 2400.
+nn_itend   =  1116 
 ``` 
+
+*) Adaptive implicit vertical advection:
+```
+&namzdf                                                                                                 
+ln_zad_Aimp = .true.
+```
 
 ### 2.4) EXP AGRIF_3
 
