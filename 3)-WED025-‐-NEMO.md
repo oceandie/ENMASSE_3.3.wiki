@@ -157,29 +157,26 @@ ln -s ~/NEMO/enmasse/799_noagrif/cfgs/WED025_isf_3d/EXP00/namelist_ref .
 ```
 We use [iodef.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef.xml) for xios3 in detached mode (removing the old one);
 
-
-
-
-2.4.1) Working dir and NEMO executable:
-
+### EXP `AGRIF_r3b2_c`
 ```
-cd $DATADIR/WED025_exp/cntrl/agrif_3
+mkdir ${WRK}/agrif_r3b2_c
+cd ${WRK}/agrif_r3b2_c
 
-ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/nemo .
+ln -s ~/NEMO/enmasse/branch_5.0_agrif/cfgs/WED025_agrif_3d/EXP00/nemo .
 ```
 
-2.4.2) PARENT ancillary files: 
+PARENT ancillary files: 
 ```
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/isfmlt_par.nc .
-cp    $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/namelist_cfg .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/*JRA* .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/WED025_demonstrator_forcings/WED025_* .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/domain_cfg.nc .
-ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/*.xml .
-ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ice_* .
-ln -s ~/NEMO/branch_5.0/wed025_dev/cfgs/WED025_agrif/EXP00/namelist_ref .
+ln -s ${DOM}/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/isfmlt_par.nc .
+ln -s ${DOM}/WED025_demonstrator_forcings/namelist_cfg .
+ln -s ${DOM}/WED025_demonstrator_forcings/*JRA* .
+ln -s ${DOM}/WED025_demonstrator_forcings/WED025_* .
+ln -s ${DOM}/agrif_r3b2_c/domain_cfg.nc .
+ln -s ~/NEMO/enmasse/branch_5.0_agrif/cfgs/WED025_agrif_3d/EXP00/*.xml .
+ln -s ~/NEMO/enmasse/branch_5.0_agrif/cfgs/WED025_agrif_3d/EXP00/namelist_ice_* .
+ln -s ~/NEMO/enmasse/branch_5.0_agrif/cfgs/WED025_agrif_3d/EXP00/namelist_ref .
 ```
 
 Modifications:
@@ -193,17 +190,16 @@ ln_hpg_isf  = .false.
 ln_hpg_sco  = .true.
 ```
 
-2.4.3) CHILD ancillary files:
+CHILD ancillary files:
 
 ```
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/1_context_nemo.xml
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_agrif12_bilin_chlorophyll_WED025.nc 1_chlorophyll_WED025.nc
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_bicub.nc 1_weights_bicubic_JRA.nc
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/1_weights_jra_agrif12_bilin.nc 1_weights_bilin_JRA.nc
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/AGRIF_FixedGrids_1.in AGRIF_FixedGrids.in
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_icb_y* .
-ln -s $DATADIR/WED025/WED025_demonstrator_forcings/agrif/r3/ntopo3/1_WED025_runoff.nc .
-ln -s $DATADIR/DOMAINcfg_exp/WED025_v5/agrif_3/1_domain_cfg.nc .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/1_context_nemo.xml .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r3/1_chlorophyll_WED025.nc .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r3/1_weights_bi*_JRA.nc .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r3/AGRIF_FixedGrids.in .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r3/1_WED025_icb_y* .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r3/1_WED025_runoff.nc .
+ln -s ${DOM}/agrif_r3b2_c/1_domain_cfg.nc .
 cp    namelist_cfg 1_namelist_cfg
 ln -s namelist_ice_cfg 1_namelist_ice_cfg
 ln -s namelist_ice_ref 1_namelist_ice_ref
