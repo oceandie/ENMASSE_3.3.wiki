@@ -347,7 +347,12 @@ ln_tide         = .false.
 ln_bdy          = .false.
 
 ln_timing       = .false. 
+
+# Switch on open ISF related physics and numerics
+ln_isf = .true.
+ln_isfcav_mlt = .true.
+ln_hpg_isf  = .true.
+ln_hpg_sco  = .false.
 ```
 
 We use [iodef_1.xml](https://github.com/oceandie/ENMASSE_3.3/blob/main/iodef_1.xml) for xios3 in detached mode (removing the old one);
-
