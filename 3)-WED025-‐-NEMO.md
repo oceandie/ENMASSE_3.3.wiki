@@ -110,6 +110,13 @@ nn_itend   =  1116
 ln_zad_Aimp = .true.
 ```
 
+*) MPI decomposition
+```
+&nammpp
+jpni = 4
+jpnj = 5
+```
+
 ### EXP `ISF_c`
 ```
 mkdir ${WRK}/isf_c
