@@ -170,7 +170,7 @@ PARENT ancillary files:
 ln -s ${DOM}/WED025_demonstrator_forcings/chlorophyll_WED025.nc .
 ln -s ${DOM}/WED025_demonstrator_forcings/coordinates_bdy_WED025.nc .
 ln -s ${DOM}/WED025_demonstrator_forcings/isfmlt_par.nc .
-ln -s ${DOM}/WED025_demonstrator_forcings/namelist_cfg .
+cp    ${DOM}/WED025_demonstrator_forcings/namelist_cfg .
 ln -s ${DOM}/WED025_demonstrator_forcings/*JRA* .
 ln -s ${DOM}/WED025_demonstrator_forcings/WED025_* .
 ln -s ${DOM}/agrif_r3b2_c/domain_cfg.nc .
