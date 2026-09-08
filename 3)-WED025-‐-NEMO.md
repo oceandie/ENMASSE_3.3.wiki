@@ -29,7 +29,7 @@ git switch 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
 
 cd ~/NEMO/enmasse/branch_5.0_noagrif/
-cp ~/NEMO/enmasse/799_noagrif/arch/UKMO/arch-EX_METO.fcm ../arch/UKMO/
+cp ~/NEMO/enmasse/799_noagrif/arch/UKMO/arch-EX_METO_Gnu.fcm arch/UKMO/
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
 ```
 
@@ -42,7 +42,7 @@ sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv 
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_agrif_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
 
 cd ~/NEMO/enmasse/branch_5.0_agrif/
-cp ~/NEMO/enmasse/799_agrif/arch/UKMO/arch-EX_METO.fcm ../arch/UKMO/
+cp ~/NEMO/enmasse/799_agrif/arch/UKMO/arch-EX_METO_Gnu.fcm arch/UKMO/
 sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv cfgs/ref_cfgs.txt.tmp cfgs/ref_cfgs.txt
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif_3d -j 8 --del_key 'key_vco_1d3d key_isf' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_agrif_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
