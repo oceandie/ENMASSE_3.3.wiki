@@ -323,7 +323,7 @@ ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r1/1_weights_bi*_JRA.nc .
 ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r1/AGRIF_FixedGrids.in .
 ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r1/1_WED025_icb_y* .
 ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r1/1_WED025_runoff.nc .
-ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r1/1_WED025_isfmlt_par.nc .
+ln -s ${DOM}/WED025_agrif_demonstrator_ancils/r1/1_WED025_isfmlt_par.nc 1_isfmlt_par.nc
 ln -s ${DOM}/isf_agrif_r1b3/1_domain_cfg.nc .
 cp    namelist_cfg 1_namelist_cfg
 ln -s namelist_ice_cfg 1_namelist_ice_cfg
