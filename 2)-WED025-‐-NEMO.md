@@ -308,7 +308,7 @@ ln -s ${DOM}/WED025_demonstrator_forcings/isfmlt_par.nc .
 cp    ${DOM}/WED025_demonstrator_forcings/namelist_cfg .
 ln -s ${DOM}/WED025_demonstrator_forcings/*JRA* .
 ln -s ${DOM}/WED025_demonstrator_forcings/WED025_* .
-ln -s ${DOM}/isf_agrif_r3b2/domain_cfg.nc .
+ln -s ${DOM}/isf_agrif_r1b3/domain_cfg.nc .
 ln -s ~/NEMO/enmasse/799_agrif/cfgs/WED025_isf_agrif_3d/EXP00/*.xml .
 ln -s ~/NEMO/enmasse/799_agrif/cfgs/WED025_isf_agrif_3d/EXP00/namelist_ice_* .
 ln -s ~/NEMO/enmasse/799_agrif/cfgs/WED025_isf_agrif_3d/EXP00/namelist_ref .
