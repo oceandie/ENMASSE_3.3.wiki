@@ -55,12 +55,12 @@ sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv 
 
 | EXP NAME         | ISF | AGRIF | NEMO branch | Child's refinement factor | Child bathy/isf_draft | Aim of the test | Successfully tested |
 | ---------------- | --- | ----- | ----------- | ------------------------- | --------------------- | --------------- | ------------------- |
-| `ISF_c`          |  Y  |  N    |  branch_5   |           n.a.            |        n.a.           |    ISF control  |         [ ]         |
-| `ISF_d`          |  Y  |  N    |  799        |           n.a.            |        n.a.           | against `ISF_c` (not breaking previous functionality) |         [ ]         |
-| `AGRIF_r3b2_c`   |  N  |  Y    |  branch_5   |             3             |   `nn_bathy = 2`      |   AGRIF control |         [ ]         |
-| `AGRIF_r3b2_d`   |  N  |  Y    |  799        |             3             |   `nn_bathy = 2`      | against `AGRIF_r3b2_c` (not breaking previous functionality)     |   [ ]           | 
-| `ISF_AGRIF_r1b3` |  Y  |  Y    |  799        |             1             |   `nn_bathy = 3`      | against `ISF_c` (testing new functionality)     |       [ ]           | 
-| `ISF_AGRIF_r3b2` |  Y  |  Y    |  799        |             3             |   `nn_bathy = 2`      | against `ISF_c` (testing new functionality)     |   [ ]           |
+| `ISF_c`          |  Y  |  N    |  branch_5   |           n.a.            |        n.a.           |    ISF control  |         n.a.        |
+| `ISF_d`          |  Y  |  N    |  799        |           n.a.            |        n.a.           | against `ISF_c` (not breaking previous functionality) |         [x]         |
+| `AGRIF_r3b2_c`   |  N  |  Y    |  branch_5   |             3             |   `nn_bathy = 2`      |   AGRIF control |         n.a.        |
+| `AGRIF_r3b2_d`   |  N  |  Y    |  799        |             3             |   `nn_bathy = 2`      | against `AGRIF_r3b2_c` (not breaking previous functionality)     |   [x]           | 
+| `ISF_AGRIF_r1b3` |  Y  |  Y    |  799        |             1             |   `nn_bathy = 3`      | against `ISF_c` (testing new functionality)     |       [x]           | 
+| `ISF_AGRIF_r3b2` |  Y  |  Y    |  799        |             3             |   `nn_bathy = 2`      | against `ISF_c` (testing new functionality)     |   [x]           |
 
 
 ### 2.2) WORKING ENVIRONMENT
