@@ -54,7 +54,7 @@ b) Download the `WED025_demonstrator_forcings.tar.zip` data from https://zenodo.
 unzip -p WED025_demonstrator_forcings.tar.zip | tar -xf -
 ```
 
-c) Download the `WED025_agrif_demonstrator_ancils.tar.zip` data from ADD ZENODO ARCHIVE into `${WRK}`. Then
+c) Download the `WED025_agrif_demonstrator_ancils.tar.zip` data from https://zenodo.org/records/22708834 into `${WRK}`. Then
 ```
 unzip -p WED025_agrif_demonstrator_ancils.tar.zip | tar -xf -
 ```
