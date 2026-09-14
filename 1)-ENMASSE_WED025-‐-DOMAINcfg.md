@@ -364,11 +364,16 @@ ln_remove_closedseas = .false.
 
 #### `isf`
 
-<img width="500" alt="isf_c_dom" src="https://github.com/user-attachments/assets/5d4cd29a-052b-4bb1-8a70-b5c61d2cf3f0" />
-
+<img width="300" alt="isf_c_dom" src="https://github.com/user-attachments/assets/3e612f63-97ea-4a3f-9342-1d7c93de465d" />
 
 #### `agrif_r3b2`
 
+<img width="300" alt="agrif_r3b2_c_dom" src="https://github.com/user-attachments/assets/d1bbf181-1244-4a86-9ab3-930fdeca4088" />
+
 #### `isf_agrif_r1b3`
 
+<img width="300" alt="isf_agrif_r1b3_dom" src="https://github.com/user-attachments/assets/f1478aca-fd15-4937-9090-237a88db1bb9" />
+
 #### `isf_agrif_r3b2`
+
+<img width="300" alt="isf_agrif_r3b2_dom" src="https://github.com/user-attachments/assets/38e138df-d299-4282-a7aa-525cfa0375e7" />
