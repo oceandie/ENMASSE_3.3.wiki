@@ -360,4 +360,14 @@ ln_remove_closedseas = .false.
 0
 ```
 
-4) Plots of the model domain setup
+### 4) Plots of configurations' model domain
+
+### `isf`
+
+
+
+### `agrif_r3b2`
+
+### `isf_agrif_r1b3`
+
+### `isf_agrif_r3b2`
