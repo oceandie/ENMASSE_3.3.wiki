@@ -362,13 +362,13 @@ ln_remove_closedseas = .false.
 
 ### 4) Plots of configurations' model domain
 
-### `isf`
+#### `isf`
 
-<img width="700" alt="isf_c_dom" src="https://github.com/user-attachments/assets/5d4cd29a-052b-4bb1-8a70-b5c61d2cf3f0" />
+<img width="500" alt="isf_c_dom" src="https://github.com/user-attachments/assets/5d4cd29a-052b-4bb1-8a70-b5c61d2cf3f0" />
 
 
-### `agrif_r3b2`
+#### `agrif_r3b2`
 
-### `isf_agrif_r1b3`
+#### `isf_agrif_r1b3`
 
-### `isf_agrif_r3b2`
+#### `isf_agrif_r3b2`
