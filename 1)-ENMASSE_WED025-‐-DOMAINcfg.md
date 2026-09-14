@@ -359,3 +359,5 @@ ln_remove_closedseas = .false.
 70 130 140 220 3 3 3
 0
 ```
+
+4) Plots of the model domain setup
