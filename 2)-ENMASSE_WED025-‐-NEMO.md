@@ -26,11 +26,16 @@ rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/
 ```
 cd ~/NEMO/enmasse/799_noagrif/
 git switch 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
+# Download code for HPG tests and volume budget diagnostics
+cd cfgs/WED025
+curl -L https://github.com/oceandie/ENMASSE_3.3/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 ENMASSE_3.3-main/MY_SRC
+cd ~/NEMO/enmasse/799_noagrif/
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
 
 cd ~/NEMO/enmasse/branch_5.0_noagrif/
 git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # commit from where 799 branched off
 cp ~/NEMO/enmasse/799_noagrif/arch/UKMO/arch-EX_METO_Gnu.fcm arch/UKMO/
+cp -r ~/NEMO/enmasse/799_noagrif/cfgs/WED025/MY_SRC cfgs/WED025
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero'
 ```
 
@@ -38,6 +43,10 @@ cp ~/NEMO/enmasse/799_noagrif/arch/UKMO/arch-EX_METO_Gnu.fcm arch/UKMO/
 ```
 cd ~/NEMO/enmasse/799_agrif/
 git switch 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part
+# Download code for HPG tests and volume budget diagnostics
+cd cfgs/WED025
+curl -L https://github.com/oceandie/ENMASSE_3.3/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 ENMASSE_3.3-main/MY_SRC
+cd ~/NEMO/enmasse/799_agrif/
 sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv cfgs/ref_cfgs.txt.tmp cfgs/ref_cfgs.txt
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif_3d -j 8 --del_key 'key_vco_1d3d key_isf' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_isf_agrif_3d -j 8 --del_key 'key_vco_1d3d' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
@@ -45,6 +54,7 @@ sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv 
 cd ~/NEMO/enmasse/branch_5.0_agrif/
 git checkout 8e1eea725f668b0900ceb0d7f1554e28de1d1c1b # commit from where 799 branched off
 cp ~/NEMO/enmasse/799_agrif/arch/UKMO/arch-EX_METO_Gnu.fcm arch/UKMO/
+cp -r ~/NEMO/enmasse/799_agrif/cfgs/WED025/MY_SRC cfgs/WED025
 sed '/WED025 OCE ICE/s/$/ NST/' cfgs/ref_cfgs.txt > cfgs/ref_cfgs.txt.tmp && mv cfgs/ref_cfgs.txt.tmp cfgs/ref_cfgs.txt
 ./makenemo -m EX_METO_Gnu -r WED025 -n WED025_agrif_3d -j 8 --del_key 'key_vco_1d3d key_isf' --add_key 'key_vco_3d key_xios3 key_nosignedzero key_agrif'
 ```
