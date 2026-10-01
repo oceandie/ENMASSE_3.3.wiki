@@ -18,7 +18,7 @@ rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/
 rsync -avzP 799-enable-open-under-ice-shelves-cavities-in-agrif-zooms-nemo-part/ exab:/home/users/diego.bruciaferri/NEMO/enmasse/799_agrif
 ```
 
-### 3) Compile DOMAINcfg tool
+### 3) Compile NEMO
 
 `source ~/NEMO/load_hpc_modules_xios3_gnu.sh # note, I use XIOS3@rev2734`
 
