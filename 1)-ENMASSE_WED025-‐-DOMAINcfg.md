@@ -439,4 +439,5 @@ ln_remove_closedseas = .false.
 
 #### `isf_agrif_r3b2`
 
-<img width="300" alt="isf_agrif_r3b2_dom" src="https://github.com/user-attachments/assets/38e138df-d299-4282-a7aa-525cfa0375e7" />
+<img width="300" alt="isf_agrif_r3b2_dom" src="https://github.com/user-attachments/assets/5eab0d1d-8e6f-45b8-b793-8818a85b3bb6" />
+
